@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open When... 💌</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Handwritten Script + Clean Comforting Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --plaid-pink: #f6d5dc;
+      --plaid-cream: #fbf5ee;
+      --plaid-sage: #dce5dc;
+      --paper-cream: #f8f1eb;
+      --paper-blush: #f7d6dc;
+      --dusty-rose: #d9a1ab;
+      --burgundy: #590d22;
+      --burgundy-light: #7a1834;
+      --ink-wine: #6b1d32;
+      --ink-body: #3e272e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink-body);
+      overflow-x: hidden;
+      
+      background-color: #fbf5ee;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(238, 178, 190, 0.34) 0px,
+          rgba(238, 178, 190, 0.34) 26px,
+          rgba(255, 255, 255, 0.5) 26px,
+          rgba(255, 255, 255, 0.5) 52px,
+          rgba(206, 219, 208, 0.34) 52px,
+          rgba(206, 219, 208, 0.34) 78px,
+          rgba(255, 255, 255, 0.45) 78px,
+          rgba(255, 255, 255, 0.45) 104px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(238, 178, 190, 0.34) 0px,
+          rgba(238, 178, 190, 0.34) 26px,
+          rgba(255, 255, 255, 0.5) 26px,
+          rgba(255, 255, 255, 0.5) 52px,
+          rgba(206, 219, 208, 0.34) 52px,
+          rgba(206, 219, 208, 0.34) 78px,
+          rgba(255, 255, 255, 0.45) 78px,
+          rgba(255, 255, 255, 0.45) 104px
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .font-letter {
+      font-family: 'Lora', serif;
+    }
+
+    
+    .torn-paper-wrapper {
+      position: relative;
+      filter: drop-shadow(0 12px 24px rgba(107, 29, 50, 0.14))
+              drop-shadow(0 3px 6px rgba(107, 29, 50, 0.08));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .torn-paper-card {
+      position: relative;
+      background-color: #f9f2ec;
+      
+      background-image:
+        radial-gradient(rgba(165, 118, 128, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(120, 85, 95, 0.05) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(244,230,224,0.45) 100%);
+      background-size: 22px 22px, 31px 31px, 100% 100%;
+      background-position: 0 0, 11px 14px, 0 0;
+      
+      clip-path: polygon(
+        1.2% 2.1%, 4.5% 0.8%, 8.2% 1.9%, 12.5% 0.6%, 16.8% 1.7%, 21.4% 0.5%,
+        26.1% 1.8%, 31.0% 0.7%, 35.8% 1.6%, 40.5% 0.5%, 45.3% 1.8%, 50.1% 0.6%,
+        55.0% 1.7%, 59.8% 0.6%, 64.7% 1.8%, 69.5% 0.7%, 74.2% 1.6%, 79.0% 0.5%,
+        83.8% 1.8%, 88.5% 0.7%, 93.2% 1.7%, 97.6% 0.9%, 99.1% 3.5%, 98.3% 8.4%,
+        99.5% 13.6%, 98.4% 19.2%, 99.4% 24.8%, 98.2% 30.5%, 99.3% 36.2%, 98.4% 41.8%,
+        99.5% 47.5%, 98.3% 53.2%, 99.4% 58.9%, 98.2% 64.5%, 99.3% 70.2%, 98.4% 75.8%,
+        99.5% 81.5%, 98.3% 87.2%, 99.2% 92.8%, 98.1% 97.6%, 94.6% 99.1%, 89.8% 98.1%,
+        85.0% 99.3%, 80.2% 98.2%, 75.4% 99.4%, 70.6% 98.1%, 65.8% 99.2%, 61.0% 98.2%,
+        56.2% 99.4%, 51.4% 98.1%, 46.6% 99.3%, 41.8% 98.2%, 37.0% 99.4%, 32.2% 98.1%,
+        27.4% 99.2%, 22.6% 98.2%, 17.8% 99.4%, 13.0% 98.1%, 8.2% 99.2%, 3.6% 98.0%,
+        1.1% 96.4%, 1.9% 91.2%, 0.7% 85.6%, 1.8% 80.0%, 0.6% 74.4%, 1.7% 68.8%,
+        0.7% 63.2%, 1.8% 57.6%, 0.6% 52.0%, 1.7% 46.4%, 0.7% 40.8%, 1.8% 35.2%,
+        0.6% 29.6%, 1.7% 24.0%, 0.7% 18.4%, 1.8% 12.8%, 0.8% 7.2%
+      );
+    }
+
+    
+    .rose-letter-canvas {
+      position: relative;
+      background-color: #d99fa9;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(120, 45, 65, 0.08) 1px, transparent 0),
+        linear-gradient(145deg, #dfabb4 0%, #cf909c 55%, #c5828f 100%);
+      background-size: 20px 20px, 29px 29px, 100% 100%;
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(95, 24, 44, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+    }
+
+    
+    .stationery-sheet {
+      position: relative;
+      background-color: #f8d8de;
+      background-image:
+        radial-gradient(rgba(165, 95, 112, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 248, 250, 0.55) 0%, rgba(246, 206, 214, 0.55) 100%);
+      background-size: 18px 18px, 100% 100%;
+      border-radius: 14px;
+      box-shadow:
+        0 8px 24px rgba(105, 28, 48, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    }
+
+    
+    .paper-pill-btn {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: #5b182b;
+      background: linear-gradient(180deg, #fffaf6 0%, #f3e6de 100%);
+      border: 1.5px solid #bfa49e;
+      border-radius: 9999px;
+      padding: 0.45rem 1.75rem;
+      box-shadow:
+        0 3px 0 #cbb2ac,
+        0 6px 12px rgba(91, 24, 43, 0.12);
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.2s ease;
+      user-select: none;
+    }
+    .paper-pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(180deg, #ffffff 0%, #f9ede6 100%);
+      box-shadow:
+        0 5px 0 #cbb2ac,
+        0 9px 16px rgba(91, 24, 43, 0.16);
+    }
+    .paper-pill-btn:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow:
+        0 1px 0 #cbb2ac,
+        0 2px 6px rgba(91, 24, 43, 0.12);
+    }
+
+    
+    .glossy-blue-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #cce6ff 0%, #7fb8f5 52%, #5998de 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow:
+        0 5px 14px rgba(64, 118, 182, 0.38),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .glossy-blue-btn:hover {
+      transform: scale(1.1);
+      box-shadow:
+        0 8px 20px rgba(64, 118, 182, 0.48),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95);
+    }
+    .glossy-blue-btn:active {
+      transform: scale(0.95);
+    }
+
+    
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 175px;
+      aspect-ratio: 1.28 / 1;
+      background: linear-gradient(160deg, #68132b 0%, #4e091c 100%);
+      border-radius: 10px;
+      box-shadow:
+        0 8px 18px rgba(78, 9, 28, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.5rem 0.65rem;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-6px) rotate(-1.5deg) scale(1.03);
+      box-shadow:
+        0 14px 26px rgba(78, 9, 28, 0.32),
+        inset 0 1px 2px rgba(255, 255, 255, 0.28);
+    }
+
+    
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: linear-gradient(180deg, #fffcf9 0%, #f4ebe4 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      filter: drop-shadow(0 2px 3px rgba(45, 5, 16, 0.28));
+      transition: transform 0.3s ease;
+      transform-origin: top center;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding-top: 0.22rem;
+    }
+
+    .envelope-card:hover .envelope-flap {
+      transform: scaleY(0.92);
+    }
+
+    
+    .envelope-folds {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(32deg, rgba(255, 255, 255, 0.04) 48%, transparent 50%),
+        linear-gradient(-32deg, rgba(255, 255, 255, 0.04) 48%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    
+    .envelope-label {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      background: #fffaf6;
+      border: 1px solid #e6d6ce;
+      border-radius: 5px;
+      padding: 0.26rem 0.45rem;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(35, 4, 13, 0.22);
+    }
+
+    
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.02); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.14); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.1); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes petalDrift {
+      0% {
+        transform: translateY(-8vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(108vh) translateX(35px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .animate-bounce-gentle {
+      animation: gentleBounce 2.6s ease-in-out infinite;
+    }
+    .animate-heartbeat {
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+    .animate-pop-in {
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar for longer letters on small screens */
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(145, 62, 85, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="ambient-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="Toggle gentle music box melody"
+    title="Soft comfort melody"
+    class="fixed top-3 left-3 z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-rose-200/80 text-rose-900/80 text-xs font-medium shadow-sm hover:bg-white transition cursor-pointer"
+  >
+    <span id="music-icon">🎵</span>
+    <span id="music-label" class="hidden sm:inline">soft melody: off</span>
+  </button>
+
+  
+  <main id="app-stage" class="relative z-10 w-full max-w-[740px] mx-auto my-auto">
+    
+    <div id="screen-container"></div>
+  </main>
+
+  <script>
+    
+    const LETTERS = [
+      {
+        id: 1,
+        shortLabel: "you feel overwhelmed",
+        fullTitle: "Open when you feel overwhelmed",
+        badge: "My first choice",
+        emoji: "🌷",
+        characterType: "comfortHeart",
+        paragraphs: [
+          "Anush, take a deep breath for me. ❤️",
+          "IK onk somoy shob kichu onk varii lagee moner vitor. Your thoughts get louder, your heart feels heavier, and even the smallest things feel difficult. Mone hoy shob kichu give up kori",
+          "Kintu maam shono, tmk shob kichu ekhn e figure out krte hbe na, and even you don't have to fix everything at once.",
+          "Take your time. Take care of yourself.. Drink some water, breathe slowly, and give yourself a little kindness. kmn??",
+          "I'm so proud of you that tumi onk strong, independent ar not someone who is easily breakable, more than that ami aro proud that tumi jano how to fight your darkest days alone and survive, baby girl...",
+          "So maam, take some rest, cz u deserve peace & happiness. I'm sending you the biggest virtual hug bcz ami tmk irl a hug dite parchi naa !!. 🫂"
+        ]
+      },
+      {
+        id: 2,
+        shortLabel: "you feel you're not enough",
+        fullTitle: "Open when you feel you're not enough",
+        badge: "",
+        emoji: "🌙",
+        characterType: "cuddleKitties",
+        paragraphs: [
+          "Anusheee, I wish you could see yourself through my eyes for just a second.",
+          "You would see someone so precious, someone with a beautiful heart, someone who deserves all the good things in this world.",
+          "You don't need to be perfect. You don't need be productive every day, or make everyone happy.",
+          "You're enough, more than enough, even on the days when you don't feel like it.",
+          "Tmi ask korechile na, tomake kokhono shamne theke na dekhe o kivabe bhalobashi? Ashole tmr sathe kotha bole, tmk jene, tmr personality dekhe amr tmr jonnno feeling grow koreche. So dekhar proyojon more kori nai.. Yk beauty fades with time, but what's inside a person never fades. I fell in love with who you are, not just how you might look. ❤️",
+          "So maam, please never ever underestimate how special you are. I hope you never forget that. ❤️"
+        ]
+      },
+      {
+        id: 3,
+        shortLabel: "you feel lonely",
+        fullTitle: "Open when you feel lonely",
+        badge: "",
+        emoji: "🦋",
+        characterType: "shoulderRest",
+        paragraphs: [
+          "Hey my favourite human. ❤️",
+          "If today feels lonely, I wish I could sit beside you, hold your hand, and let you rest your head on my shoulder.",
+          "You don't always need conversations. Sometimes just having someone beside you is enough.",
+          "And even if you don't feel like talking to me right now, that's okay.",
+          "You can take your space. You can be quiet. You can have your own little world for a while.",
+          "Just remember, you are loved. Even in silence. Especially in silence. 💗"
+        ]
+      },
+      {
+        id: 4,
+        shortLabel: "you need a little smile",
+        fullTitle: "Open when you need a little smile",
+        badge: "",
+        emoji: "❤️",
+        characterType: "cheekKiss",
+        paragraphs: [
+          "Hiiii pretty girl!!! Hehe. 💗",
+          "First of all, congratulations! Alongside Ammu, you are my most adorable human on earth.",
+          "Your smile deserves its own fan club, your laugh deserves an award.. Petition to France football to make Laugh D'or? xD, and your existence makes me happy even on the days I am mad.... So very mad.",
+          "So here's your tiny mission:\n1. Relax your shoulders.\n2. Take a deep breath.\n3. Ektu hashooooo.\nBut , you can also skip to smile if you don't feel like it. But yeah, I hope something beautiful happens to you soon.",
+          "Sending you unlimited well wishes....! 😚"
+        ]
+      },
+      {
+        id: 5,
+        shortLabel: "you need to feel loved",
+        fullTitle: "Open when you need to feel loved",
+        badge: "Most emotional one",
+        emoji: "❤️",
+        characterType: "warmHug",
+        paragraphs: [
+          "My sweetest girl,",
+          "I don't adore you only when you're happy, smiling, playful, and full of energy.",
+          "I care about you when you're sad, when you're quiet, when you overthink, when you don't know what to say, and when you don't even understand your own feelings.",
+          "You never have to earn my affection by being okay all the time.",
+          "I don't even expect that every single day.",
+          "I just want you to know that your feelings matter, your happiness matters, and YOU matter.",
+          "If today is difficult, let's just take it one little step at a time.",
+          "I WOLF you. More than these little words can explain. ❤️"
+        ]
+      }
+    ];
+
+    const CLOSING_LETTER = {
+      title: "🌸 One last thing, my love...",
+      paragraphs: [
+        "I made this little corner of the internet just for you.",
+        "I don't know if there's anything that is making you worried or stressed and whether it is related to academics, family issues or anything personal. Idk",
+        "But I wish I could take away every worry, every heavy thought, and every little thing that makes you and your heart sad.",
+        "But since I can't do that, I hope these little letters could soothe you, make you feel good.",
+        "Take your time, heal at your own pace, and never feel guilty for needing a little space.",
+        "When you feel good enough to talk, I will be there to listen to all your words if u want me to be beside you. I promise...",
+        "You are someone's favourite person, someone's sweetest thought, and someone worth caring for.",
+        "That someone is me. ❤️",
+        "Forever sending you love, your ki?? Annoyer?? I am letting you decide... Take care Maam. 💌"
+      ]
+    };
+
+    
+
+    function getCornerFlowerSVG() {
+      return `
+        <svg class="w-24 h-24 sm:w-32 sm:h-32 pointer-events-none select-none drop-shadow-md" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="petalGrad1" cx="30%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#fff0f4"/>
+              <stop offset="45%" stop-color="#f3a8bb"/>
+              <stop offset="85%" stop-color="#d46a84"/>
+              <stop offset="100%" stop-color="#b54c68"/>
+            </radialGradient>
+            <radialGradient id="petalGrad2" cx="40%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#ffe8ee"/>
+              <stop offset="55%" stop-color="#ea95ab"/>
+              <stop offset="100%" stop-color="#be5672"/>
+            </radialGradient>
+            <radialGradient id="leafGrad" cx="30%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#b8ccb8"/>
+              <stop offset="100%" stop-color="#769278"/>
+            </radialGradient>
+          </defs>
+          <!-- Soft Sage Watercolor Leaves -->
+          <path d="M98 78 C122 92, 138 118, 125 138 C108 126, 94 104, 98 78 Z" fill="url(#leafGrad)" opacity="0.82"/>
+          <path d="M76 74 C52 94, 34 114, 42 132 C62 122, 76 100, 76 74 Z" fill="url(#leafGrad)" opacity="0.72"/>
+          <path d="M104 54 C130 52, 150 64, 152 80 C134 82, 114 70, 104 54 Z" fill="url(#leafGrad)" opacity="0.78"/>
+          <!-- Back Petals -->
+          <path d="M92 58 C84 24, 106 8, 118 22 C126 34, 112 54, 92 58 Z" fill="url(#petalGrad2)" opacity="0.92"/>
+          <path d="M96 62 C124 44, 148 56, 142 74 C134 86, 110 76, 96 62 Z" fill="url(#petalGrad2)" opacity="0.9"/>
+          <path d="M84 62 C56 44, 36 60, 44 76 C52 88, 72 78, 84 62 Z" fill="url(#petalGrad2)" opacity="0.88"/>
+          <!-- Main Lily Petals -->
+          <path d="M90 60 C72 28, 88 6, 104 14 C116 22, 106 48, 90 60 Z" fill="url(#petalGrad1)"/>
+          <path d="M93 63 C122 36, 148 44, 144 62 C140 76, 112 72, 93 63 Z" fill="url(#petalGrad1)"/>
+          <path d="M92 67 C118 86, 124 114, 106 118 C92 120, 86 92, 92 67 Z" fill="url(#petalGrad1)"/>
+          <path d="M87 66 C66 92, 42 96, 42 78 C42 64, 68 62, 87 66 Z" fill="url(#petalGrad1)"/>
+          <path d="M88 58 C62 36, 62 12, 78 14 C90 16, 92 42, 88 58 Z" fill="url(#petalGrad1)"/>
+          <!-- Delicate Petal Veins & Speckles -->
+          <path d="M91 58 Q96 36 101 22" stroke="#9e3955" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+          <path d="M94 63 Q116 55 134 56" stroke="#9e3955" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+          <path d="M91 68 Q99 88 103 106" stroke="#9e3955" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+          <circle cx="94" cy="52" r="1.2" fill="#8c2944" opacity="0.6"/>
+          <circle cx="99" cy="56" r="1.1" fill="#8c2944" opacity="0.6"/>
+          <circle cx="86" cy="55" r="1.2" fill="#8c2944" opacity="0.6"/>
+          <!-- Stamens -->
+          <path d="M90 62 Q78 52 72 48" stroke="#f7e49c" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M91 62 Q84 46 82 40" stroke="#f7e49c" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M92 63 Q102 48 106 43" stroke="#f7e49c" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="71" cy="47" rx="2.6" ry="1.5" transform="rotate(-30 71 47)" fill="#c97a3a"/>
+          <ellipse cx="82" cy="39" rx="2.6" ry="1.5" transform="rotate(-70 82 39)" fill="#c97a3a"/>
+          <ellipse cx="107" cy="42" rx="2.6" ry="1.5" transform="rotate(35 107 42)" fill="#c97a3a"/>
+        </svg>
+      `;
+    }
+
+    
+    function getShyKittySVG() {
+      return `
+        <svg class="w-24 h-24 sm:w-28 sm:h-28 animate-bounce-gentle" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating little pink hearts -->
+          <path d="M24 38 C24 34, 18 34, 18 38 C18 42, 24 46, 24 46 C24 46, 30 42, 30 38 C30 34, 24 34, 24 38 Z" fill="#f28ca6" opacity="0.8"/>
+          <path d="M116 32 C116 29, 111 29, 111 32 C111 35, 116 38, 116 38 C116 38, 121 35, 121 32 C121 29, 116 29, 116 32 Z" fill="#f28ca6" opacity="0.75"/>
+          <!-- Ears -->
+          <path d="M36 56 L30 24 L56 42 Z" fill="#ffffff" stroke="#4a353b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M38 50 L34 31 L50 43 Z" fill="#fad2dc"/>
+          <path d="M104 56 L110 24 L84 42 Z" fill="#ffffff" stroke="#4a353b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M102 50 L106 31 L90 43 Z" fill="#fad2dc"/>
+          <!-- Head & Chubby Body -->
+          <path d="M26 84 C26 52, 44 38, 70 38 C96 38, 114 52, 114 84 C114 108, 98 118, 70 118 C42 118, 26 108, 26 84 Z" fill="#ffffff" stroke="#4a353b" stroke-width="3"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="44" cy="76" rx="8" ry="4.5" fill="#f7a8b8" opacity="0.75"/>
+          <ellipse cx="96" cy="76" rx="8" ry="4.5" fill="#f7a8b8" opacity="0.75"/>
+          <!-- Cute Eyes -->
+          <circle cx="51" cy="68" r="4" fill="#4a353b"/>
+          <circle cx="49.5" cy="66.5" r="1.4" fill="#ffffff"/>
+          <circle cx="89" cy="68" r="4" fill="#4a353b"/>
+          <circle cx="87.5" cy="66.5" r="1.4" fill="#ffffff"/>
+          <!-- Tiny Kitty Mouth -->
+          <path d="M64 74 Q67 78 70 74 Q73 78 76 74" stroke="#4a353b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Shy Paws Together -->
+          <ellipse cx="62" cy="95" rx="9" ry="11" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <ellipse cx="78" cy="95" rx="9" ry="11" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+        </svg>
+      `;
+    }
+
+    
+    function getBouquetDuoSVG() {
+      return `
+        <svg class="w-32 h-28 sm:w-36 sm:h-32 animate-float" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Brown Bear (Left) -->
+          <circle cx="44" cy="42" r="11" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <circle cx="44" cy="42" r="5.5" fill="#d6a788"/>
+          <circle cx="82" cy="42" r="11" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <circle cx="82" cy="42" r="5.5" fill="#d6a788"/>
+          <ellipse cx="63" cy="66" rx="28" ry="24" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <path d="M40 86 C36 105, 42 122, 63 122 C84 122, 88 105, 84 86 Z" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <!-- Bear Muzzle & Face -->
+          <ellipse cx="63" cy="71" rx="9" ry="7" fill="#f5e3d7"/>
+          <circle cx="63" cy="68" r="2.8" fill="#4a353b"/>
+          <path d="M59 73 Q63 76 67 73" stroke="#4a353b" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="51" cy="63" r="3" fill="#4a353b"/>
+          <circle cx="75" cy="63" r="3" fill="#4a353b"/>
+          <ellipse cx="46" cy="69" rx="5" ry="3" fill="#f294a8" opacity="0.7"/>
+
+          <!-- White Panda/Kitty (Right) -->
+          <circle cx="102" cy="44" r="10" fill="#4a353b"/>
+          <circle cx="140" cy="44" r="10" fill="#4a353b"/>
+          <ellipse cx="121" cy="68" rx="27" ry="23" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <path d="M98 88 C94 106, 100 122, 121 122 C142 122, 146 106, 142 88 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <!-- Panda Face -->
+          <circle cx="110" cy="65" r="3" fill="#4a353b"/>
+          <circle cx="132" cy="65" r="3" fill="#4a353b"/>
+          <ellipse cx="104" cy="71" rx="5.5" ry="3.2" fill="#f7a8b8" opacity="0.8"/>
+          <ellipse cx="138" cy="71" rx="5.5" ry="3.2" fill="#f7a8b8" opacity="0.8"/>
+          <path d="M117 71 Q121 75 125 71" stroke="#4a353b" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Bouquet of Red Roses in Center -->
+          <path d="M84 96 L94 120 L102 96 Z" fill="#a8d5e5" stroke="#4a353b" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="86" cy="88" r="8" fill="#e63956" stroke="#4a353b" stroke-width="2"/>
+          <circle cx="98" cy="86" r="8.5" fill="#ff4d6d" stroke="#4a353b" stroke-width="2"/>
+          <circle cx="92" cy="95" r="8" fill="#d92648" stroke="#4a353b" stroke-width="2"/>
+          <path d="M83 88 Q86 85 89 88" stroke="#9e142f" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M95 86 Q98 83 101 86" stroke="#9e142f" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    
+    function getPleadingKittySVG() {
+      return `
+        <svg class="w-32 h-24 sm:w-36 sm:h-28 animate-bounce-gentle" viewBox="0 0 170 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lying Chubby White Kitty Body -->
+          <path d="M24 88 C20 68, 36 52, 62 52 C88 52, 128 62, 144 78 C154 88, 146 102, 126 102 L44 102 C30 102, 26 96, 24 88 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <!-- Kitty Tail -->
+          <path d="M144 82 Q160 72 156 62 Q152 56 144 66" fill="#ffffff" stroke="#4a353b" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Ears -->
+          <path d="M34 58 L28 32 L50 46 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M84 56 L92 32 L68 46 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Big Teary Puppy/Kitty Eyes -->
+          <circle cx="48" cy="68" r="6.5" fill="#4a353b"/>
+          <circle cx="46" cy="65.5" r="2.5" fill="#ffffff"/>
+          <circle cx="50" cy="70" r="1.2" fill="#ffffff"/>
+          <circle cx="76" cy="68" r="6.5" fill="#4a353b"/>
+          <circle cx="74" cy="65.5" r="2.5" fill="#ffffff"/>
+          <circle cx="78" cy="70" r="1.2" fill="#ffffff"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="38" cy="77" rx="6" ry="3.5" fill="#f7a8b8" opacity="0.8"/>
+          <ellipse cx="86" cy="77" rx="6" ry="3.5" fill="#f7a8b8" opacity="0.8"/>
+          <!-- Wobbly Pleading Mouth -->
+          <path d="M57 77 Q62 73 67 77" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+          <!-- Little Paws -->
+          <ellipse cx="42" cy="100" rx="9" ry="5.5" fill="#ffffff" stroke="#4a353b" stroke-width="2.5"/>
+          <ellipse cx="74" cy="100" rx="9" ry="5.5" fill="#ffffff" stroke="#4a353b" stroke-width="2.5"/>
+        </svg>
+      `;
+    }
+
+    
+    function getHuggingDuoSVG() {
+      return `
+        <svg class="w-28 h-28 sm:w-32 sm:h-32 animate-bounce-gentle" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating Hearts above hug -->
+          <path class="animate-heartbeat" d="M80 22 C80 16, 70 16, 70 22 C70 28, 80 34, 80 34 C80 34, 90 28, 90 22 C90 16, 80 16, 80 22 Z" fill="#f25c7a"/>
+          <!-- Brown Bear (Left, leaning in) -->
+          <circle cx="42" cy="48" r="10" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <circle cx="78" cy="46" r="10" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <ellipse cx="60" cy="68" rx="26" ry="23" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <path d="M38 86 C34 108, 42 126, 64 126 C82 126, 88 108, 84 86 Z" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+          <!-- Happy Closed Eyes -->
+          <path d="M47 64 Q51 59 55 64" stroke="#4a353b" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="64" cy="70" rx="8" ry="6" fill="#f5e3d7"/>
+          <circle cx="64" cy="68" r="2.5" fill="#4a353b"/>
+
+          <!-- White Panda/Kitty (Right, hugging tightly) -->
+          <circle cx="88" cy="48" r="9.5" fill="#4a353b"/>
+          <circle cx="124" cy="50" r="9.5" fill="#4a353b"/>
+          <ellipse cx="105" cy="70" rx="25" ry="22" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <path d="M84 88 C80 108, 88 126, 108 126 C128 126, 132 108, 128 88 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.8"/>
+          <path d="M96 67 Q100 62 104 67" stroke="#4a353b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M112 67 Q116 62 120 67" stroke="#4a353b" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="117" cy="73" rx="5.5" ry="3.2" fill="#f7a8b8" opacity="0.85"/>
+          <!-- Hugging Arm wrapping across -->
+          <path d="M88 94 C72 92, 66 102, 78 108 C88 112, 98 104, 102 98" fill="#ffffff" stroke="#4a353b" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    
+    function getLetterCharacterSVG(type) {
+      if (type === "comfortHeart") {
+        
+        return `
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 animate-float" viewBox="0 0 130 130" fill="none">
+            <circle cx="44" cy="36" r="10" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+            <circle cx="86" cy="36" r="10" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+            <ellipse cx="65" cy="58" rx="27" ry="23" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+            <path d="M40 78 C36 102, 44 118, 65 118 C86 118, 94 102, 90 78 Z" fill="#a87454" stroke="#4a353b" stroke-width="2.8"/>
+            <circle cx="54" cy="55" r="3" fill="#4a353b"/>
+            <circle cx="76" cy="55" r="3" fill="#4a353b"/>
+            <ellipse cx="65" cy="63" rx="8.5" ry="6.5" fill="#f5e3d7"/>
+            <circle cx="65" cy="60.5" r="2.5" fill="#4a353b"/>
+            <!-- Big Heart held in arms -->
+            <path class="animate-heartbeat" d="M65 82 C65 73, 50 73, 50 82 C50 92, 65 102, 65 102 C65 102, 80 92, 80 82 C80 73, 65 73, 65 82 Z" fill="#f25c7a" stroke="#4a353b" stroke-width="2.3"/>
+          </svg>
+        `;
+      }
+      if (type === "cuddleKitties") {
+        
+        return `
+          <svg class="w-28 h-24 sm:w-32 sm:h-28 animate-bounce-gentle" viewBox="0 0 150 125" fill="none">
+            <!-- Grey Kitty -->
+            <path d="M32 54 L28 30 L48 42 Z" fill="#c9c5cc" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M74 54 L78 30 L58 42 Z" fill="#c9c5cc" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="53" cy="68" rx="25" ry="22" fill="#c9c5cc" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M32 86 C30 104, 38 114, 54 114 C70 114, 76 104, 74 86 Z" fill="#c9c5cc" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M42 66 Q46 62 50 66" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M58 66 Q62 62 66 66" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round"/>
+            <!-- White Kitty leaning in -->
+            <path d="M78 58 L75 36 L93 48 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M118 58 L121 36 L103 48 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="98" cy="72" rx="24" ry="21" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M78 88 C76 104, 84 114, 98 114 C112 114, 118 104, 116 88 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+            <ellipse cx="108" cy="75" rx="5" ry="3" fill="#f7a8b8" opacity="0.8"/>
+            <path d="M88 70 Q92 66 96 70" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M102 70 Q106 66 110 70" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M76 26 C76 21, 69 21, 69 26 C69 31, 76 35, 76 35 C76 35, 83 31, 83 26 C83 21, 76 21, 76 26 Z" fill="#f25c7a"/>
+          </svg>
+        `;
+      }
+      if (type === "shoulderRest") {
+        
+        return `
+          <svg class="w-28 h-24 sm:w-32 sm:h-28 animate-float" viewBox="0 0 150 125" fill="none">
+            <circle cx="42" cy="40" r="9.5" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <circle cx="76" cy="40" r="9.5" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <ellipse cx="59" cy="62" rx="25" ry="22" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M38 80 C34 102, 42 114, 60 114 C78 114, 84 102, 80 80 Z" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <circle cx="50" cy="59" r="2.8" fill="#4a353b"/>
+            <circle cx="68" cy="59" r="2.8" fill="#4a353b"/>
+            <!-- White Kitty resting head on Bear's shoulder -->
+            <g transform="rotate(-14 102 78)">
+              <path d="M82 62 L79 42 L96 52 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M118 62 L121 42 L104 52 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="100" cy="74" rx="23" ry="20" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+              <path d="M89 72 Q93 76 97 72" stroke="#4a353b" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M103 72 Q107 76 111 72" stroke="#4a353b" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="110" cy="78" rx="5" ry="3" fill="#f7a8b8" opacity="0.8"/>
+            </g>
+            <path d="M80 90 C84 106, 92 114, 106 114 C120 114, 124 102, 120 88 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+          </svg>
+        `;
+      }
+      if (type === "cheekKiss") {
+        
+        return `
+          <svg class="w-28 h-24 sm:w-32 sm:h-28 animate-bounce-gentle" viewBox="0 0 155 125" fill="none">
+            <!-- White Panda/Kitty (Left, blushing happily) -->
+            <circle cx="38" cy="44" r="9.5" fill="#4a353b"/>
+            <circle cx="74" cy="44" r="9.5" fill="#4a353b"/>
+            <ellipse cx="56" cy="66" rx="25" ry="22" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M36 84 C32 104, 40 115, 56 115 C72 115, 78 104, 74 84 Z" fill="#ffffff" stroke="#4a353b" stroke-width="2.6"/>
+            <ellipse cx="44" cy="70" rx="6" ry="3.5" fill="#f27993" opacity="0.85"/>
+            <path d="M46 63 Q50 58 54 63" stroke="#4a353b" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M60 63 Q64 58 68 63" stroke="#4a353b" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Brown Bear (Right, kissing cheek) -->
+            <circle cx="88" cy="44" r="9.5" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <circle cx="122" cy="44" r="9.5" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <ellipse cx="104" cy="66" rx="25" ry="22" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M84 84 C80 104, 88 115, 104 115 C120 115, 126 104, 122 84 Z" fill="#a87454" stroke="#4a353b" stroke-width="2.6"/>
+            <path d="M85 67 Q81 69 85 71 Q81 73 85 75" stroke="#4a353b" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            <path d="M96 62 Q100 58 104 62" stroke="#4a353b" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="animate-heartbeat" d="M78 26 C78 21, 71 21, 71 26 C71 31, 78 35, 78 35 C78 35, 85 31, 85 26 C85 21, 78 21, 78 26 Z" fill="#f25c7a"/>
+          </svg>
+        `;
+      }
+      
+      return getHuggingDuoSVG();
+    }
+
+    
+    function getWatercolorHeartsBackdrop() {
+      return `
+        <svg class="absolute inset-0 w-full h-full pointer-events-none select-none opacity-45" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" fill="none">
+          <path d="M120 140 C120 75, 25 75, 25 140 C25 210, 120 270, 120 270 C120 270, 215 210, 215 140 C215 75, 120 75, 120 140 Z" fill="#b86b7b"/>
+          <path d="M690 360 C690 295, 595 295, 595 360 C595 430, 690 490, 690 490 C690 490, 785 430, 785 360 C785 295, 690 295, 690 360 Z" fill="#b86b7b"/>
+          <path d="M680 90 C680 55, 630 55, 630 90 C630 125, 680 158, 680 158 C680 158, 730 125, 730 90 C730 55, 680 55, 680 90 Z" fill="#eec0c8" opacity="0.6"/>
+          <path d="M140 410 C140 375, 90 375, 90 410 C90 445, 140 478, 140 478 C140 478, 190 445, 190 410 C190 375, 140 375, 140 410 Z" fill="#eec0c8" opacity="0.55"/>
+        </svg>
+      `;
+    }
+
+    
+    const state = {
+      step: "intro1", // intro1 | intro2 | plead | yay | hub | letter | closingEnvelope | closingLetter
+      activeLetterId: null,
+      openedIds: new Set()
+    };
+
+    const container = document.getElementById("screen-container");
+
+    function navigateTo(nextStep, letterId = null) {
+      if (letterId !== null) {
+        state.activeLetterId = letterId;
+        state.openedIds.add(letterId);
+      }
+      state.step = nextStep;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    
+    function renderTornPaperShell(innerHTML, minHeightClass = "min-h-[370px] sm:min-h-[420px]") {
+      return `
+        <div class="torn-paper-wrapper animate-pop-in w-full">
+          <!-- Watercolor Lily/Blossom pinned at top-right corner -->
+          <div class="absolute -top-5 -right-3 sm:-top-7 sm:-right-5 z-20">
+            ${getCornerFlowerSVG()}
+          </div>
+
+          <div class="torn-paper-card w-full ${minHeightClass} px-6 py-10 sm:px-12 sm:py-12 flex flex-col items-center justify-center relative">
+            ${innerHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      switch (state.step) {
+        case "intro1":
+          container.innerHTML = renderTornPaperShell(`
+            <div class="flex flex-col items-center text-center max-w-md mx-auto">
+              <h1 class="font-script text-4xl sm:text-5xl text-[#7a1c35] leading-snug tracking-wide animate-fade-up" style="animation-delay: 0.05s;">
+                I made<br/>something for<br/>you
+              </h1>
+
+              <div class="mt-5 flex items-center justify-center gap-4 sm:gap-6 animate-fade-up" style="animation-delay: 0.25s;">
+                ${getShyKittySVG()}
+                <button type="button" onclick="navigateTo('intro2')" class="paper-pill-btn">
+                  what?
+                </button>
+              </div>
+            </div>
+          `);
+          break;
+
+        case "intro2":
+          container.innerHTML = renderTornPaperShell(`
+            <div class="flex flex-col items-center text-center max-w-lg mx-auto">
+              <h2 class="font-script text-4xl sm:text-5xl text-[#7a1c35] mb-5 animate-fade-up" style="animation-delay: 0.05s;">
+                Will you see it?
+              </h2>
+
+              <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-7 animate-fade-up" style="animation-delay: 0.2s;">
+                <button type="button" onclick="navigateTo('yay')" class="paper-pill-btn">
+                  yes
+                </button>
+
+                <div class="mx-1">
+                  ${getBouquetDuoSVG()}
+                </div>
+
+                <button type="button" onclick="navigateTo('plead')" class="paper-pill-btn">
+                  no
+                </button>
+              </div>
+            </div>
+          `);
+          break;
+
+        case "plead":
+          container.innerHTML = renderTornPaperShell(`
+            <div class="flex flex-col items-center text-center max-w-md mx-auto">
+              <h2 class="font-script text-4xl sm:text-5xl text-[#7a1c35] leading-tight mb-5 animate-fade-up" style="animation-delay: 0.05s;">
+                please say<br/>yes!
+              </h2>
+
+              <div class="flex items-center justify-center gap-4 sm:gap-6 animate-fade-up" style="animation-delay: 0.2s;">
+                ${getPleadingKittySVG()}
+                <button type="button" onclick="navigateTo('yay')" class="paper-pill-btn">
+                  fine
+                </button>
+              </div>
+            </div>
+          `);
+          break;
+
+        case "yay":
+          container.innerHTML = renderTornPaperShell(`
+            <div class="flex flex-col items-center text-center max-w-lg mx-auto">
+              <span class="font-script text-2xl sm:text-3xl text-[#9c3b55] mb-1 animate-fade-up" style="animation-delay: 0.05s;">
+                yay
+              </span>
+              <h2 class="font-script text-4xl sm:text-5xl text-[#7a1c35] leading-tight mb-5 animate-fade-up" style="animation-delay: 0.15s;">
+                are you ready for<br/>the surprise?
+              </h2>
+
+              <div class="flex items-center justify-center gap-4 sm:gap-6 animate-fade-up" style="animation-delay: 0.28s;">
+                ${getHuggingDuoSVG()}
+                <button type="button" onclick="navigateTo('hub')" class="paper-pill-btn font-semibold">
+                  yes!!
+                </button>
+              </div>
+            </div>
+          `);
+          break;
+
+        case "hub":
+          const topRow = LETTERS.slice(0, 3);
+          const bottomRow = LETTERS.slice(3, 5);
+          const openedCount = state.openedIds.size;
+
+          const renderEnvelopeCard = (letter, index) => {
+            const isOpened = state.openedIds.has(letter.id);
+            return `
+              <div
+                onclick="navigateTo('letter', ${letter.id})"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' ') navigateTo('letter', ${letter.id})"
+                aria-label="Open when ${letter.shortLabel}"
+                class="envelope-card animate-fade-up group"
+                style="animation-delay: ${0.08 * index}s;"
+              >
+                <div class="envelope-folds"></div>
+
+                <!-- Cream Top Flap -->
+                <div class="envelope-flap">
+                  <span class="font-script text-[13px] sm:text-[15px] text-[#590d22] tracking-wide">
+                    open when...
+                  </span>
+                </div>
+
+                <!-- Optional Special Tag (e.g. "My first choice", "Most emotional one") -->
+                ${
+                  letter.badge
+                    ? `<span class="relative z-10 mt-9 sm:mt-10 px-2 py-0.5 rounded-full bg-rose-100/95 text-[#6b112b] text-[10px] sm:text-[11px] font-semibold shadow-sm tracking-tight">
+                        ${letter.badge}
+                      </span>`
+                    : `<span class="relative z-10 mt-9 sm:mt-10 text-xs opacity-90">${letter.emoji}</span>`
+                }
+
+                <!-- Cream Front Address Label -->
+                <div class="envelope-label">
+                  <p class="font-letter text-[11px] sm:text-[12.5px] font-medium text-[#3f1622] leading-tight">
+                    ${letter.shortLabel} ${letter.badge ? letter.emoji : ""}
+                  </p>
+                </div>
+
+                <!-- Tiny Read Seal Indicator -->
+                ${
+                  isOpened
+                    ? `<span title="Opened with love" class="absolute top-1.5 right-1.5 z-20 w-4 h-4 rounded-full bg-rose-200/90 text-[#6b112b] text-[9px] flex items-center justify-center shadow">✓</span>`
+                    : ""
+                }
+              </div>
+            `;
+          };
+
+          container.innerHTML = renderTornPaperShell(`
+            <div class="w-full flex flex-col items-center">
+              <p class="font-script text-2xl sm:text-3xl text-[#7a1c35] mb-1 text-center">
+                pick whichever one your heart needs right now
+              </p>
+              <p class="text-xs sm:text-sm text-[#7d4957] mb-5 text-center">
+                ${openedCount === 0 ? "tap any envelope to open it 💌" : `you've opened ${openedCount} of 5 letters • tap ▶ when you're ready for one last thing`}
+              </p>
+
+              <!-- 3 Envelopes Top Row -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-5 w-full max-w-[560px] justify-items-center mb-3 sm:mb-5">
+                ${topRow.map((l, idx) => renderEnvelopeCard(l, idx)).join("")}
+              </div>
+
+              <!-- 2 Envelopes Centered Bottom Row -->
+              <div class="grid grid-cols-2 gap-3 sm:gap-6 w-full max-w-[375px] justify-items-center">
+                ${bottomRow.map((l, idx) => renderEnvelopeCard(l, idx + 3)).join("")}
+              </div>
+
+              <!-- Bottom-Right Glossy Pastel Blue Next/Closing Button ("▶") -->
+              <div class="w-full flex items-center justify-end mt-5 sm:mt-4 pr-1 sm:pr-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('closingEnvelope')"
+                  aria-label="Open final closing envelope"
+                  title="One last thing, my love..."
+                  class="flex items-center gap-2 group cursor-pointer"
+                >
+                  <span class="text-xs font-medium text-[#7a1c35]/80 group-hover:text-[#7a1c35] transition">
+                    one last thing... 🌸
+                  </span>
+                  <span class="glossy-blue-btn ${openedCount >= 5 ? "animate-bounce-gentle" : ""}">
+                    <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.46-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          `, "min-h-[430px] sm:min-h-[470px]");
+          break;
+
+        case "letter": {
+          const letter = LETTERS.find((item) => item.id === state.activeLetterId) || LETTERS[0];
+          const formattedParagraphs = letter.paragraphs
+            .map(
+              (p, i) => `
+              <p class="animate-fade-up whitespace-pre-line mb-3.5 last:mb-0" style="animation-delay: ${0.08 * i}s;">
+                ${p}
+              </p>
+            `
+            )
+            .join("");
+
+          container.innerHTML = `
+            <div class="rose-letter-canvas animate-pop-in w-full px-4 py-7 sm:px-10 sm:py-10 flex flex-col items-center">
+              ${getWatercolorHeartsBackdrop()}
+
+              <!-- Top Envelope Context Pill -->
+              <div class="relative z-10 mb-4 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-white/80 shadow-sm text-center">
+                <span class="font-hand text-lg sm:text-xl font-semibold text-[#6b112b]">
+                  ${letter.fullTitle} ${letter.emoji}
+                </span>
+                ${
+                  letter.badge
+                    ? `<span class="ml-2 px-2 py-0.5 rounded-full bg-[#6b112b] text-white text-[11px] font-medium align-middle">${letter.badge}</span>`
+                    : ""
+                }
+              </div>
+
+              <!-- Centered Light-Pink Stationery Card -->
+              <div class="stationery-sheet relative z-10 w-full max-w-[540px] px-6 py-6 sm:px-9 sm:py-8">
+                <div class="letter-scroll max-h-[56vh] overflow-y-auto pr-1 font-letter text-[15.5px] sm:text-[17px] leading-[1.72] text-[#3a1d26]">
+                  ${formattedParagraphs}
+                </div>
+
+                <!-- Cute Character Duo tucked at bottom-right of stationery card -->
+                <div class="mt-4 flex justify-end -mb-3 -mr-2 sm:-mr-4">
+                  ${getLetterCharacterSVG(letter.characterType)}
+                </div>
+              </div>
+
+              <!-- Glossy Pastel Blue Back Button ("⬅") -->
+              <div class="relative z-10 mt-6 flex flex-col items-center">
+                <button
+                  type="button"
+                  onclick="navigateTo('hub')"
+                  aria-label="Back to all envelopes"
+                  class="glossy-blue-btn"
+                >
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+                <span class="mt-1.5 text-xs font-medium text-white/95 drop-shadow">
+                  back to envelopes
+                </span>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case "closingEnvelope":
+          container.innerHTML = renderTornPaperShell(`
+            <div class="flex flex-col items-center text-center max-w-md mx-auto">
+              <p class="font-script text-3xl sm:text-4xl text-[#7a1c35] mb-2 animate-fade-up">
+                before you go...
+              </p>
+              <p class="text-xs sm:text-sm text-[#7d4957] mb-6 animate-fade-up" style="animation-delay: 0.1s;">
+                there is one final envelope waiting just for you
+              </p>
+
+              <!-- Special Closing Envelope -->
+              <div
+                onclick="navigateTo('closingLetter')"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' ') navigateTo('closingLetter')"
+                class="envelope-card !max-w-[235px] shadow-xl animate-fade-up"
+                style="animation-delay: 0.2s;"
+              >
+                <div class="envelope-folds"></div>
+                <div class="envelope-flap">
+                  <span class="font-script text-base sm:text-lg text-[#590d22]">
+                    for my favourite person...
+                  </span>
+                </div>
+
+                <span class="relative z-10 mt-12 text-lg animate-heartbeat">🌸</span>
+
+                <div class="envelope-label !py-1.5">
+                  <p class="font-letter text-xs sm:text-sm font-semibold text-[#4a0e20]">
+                    One last thing, my love...
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="navigateTo('hub')"
+                class="mt-7 text-xs text-[#7d4957] underline underline-offset-4 hover:text-[#590d22] cursor-pointer"
+              >
+                ← back to the 5 envelopes
+              </button>
+            </div>
+          `);
+          break;
+
+        case "closingLetter": {
+          const closingParagraphs = CLOSING_LETTER.paragraphs
+            .map(
+              (p, i) => `
+              <p class="animate-fade-up mb-3 last:mb-0" style="animation-delay: ${0.09 * i}s;">
+                ${p}
+              </p>
+            `
+            )
+            .join("");
+
+          container.innerHTML = renderTornPaperShell(`
+            <div class="w-full max-w-[540px] mx-auto pt-2 sm:pt-3">
+              <h2 class="font-hand text-2xl sm:text-3xl font-bold text-[#6b112b] mb-4 animate-fade-up">
+                ${CLOSING_LETTER.title}
+              </h2>
+
+              <div class="letter-scroll max-h-[54vh] overflow-y-auto pr-2 font-hand text-[20px] sm:text-[23px] leading-[1.48] text-[#591529]">
+                ${closingParagraphs}
+              </div>
+
+              <div class="mt-4 flex items-end justify-between gap-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('hub')"
+                  class="paper-pill-btn !text-xs sm:!text-sm !px-4 !py-2"
+                >
+                  ← read letters again
+                </button>
+
+                <div class="-mb-4 -mr-2">
+                  ${getHuggingDuoSVG()}
+                </div>
+              </div>
+            </div>
+          `, "min-h-[450px] sm:min-h-[490px]");
+          break;
+        }
+      }
+    }
+
+    
+    function initAmbientParticles() {
+      const holder = document.getElementById("ambient-particles");
+      const symbols = ["🌸", "💗", "🌷", "✨", "🤍"];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.textContent = symbols[i % symbols.length];
+        el.style.position = "absolute";
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.top = "-40px";
+        el.style.fontSize = `${12 + Math.random() * 10}px`;
+        el.style.opacity = "0";
+        el.style.animation = `petalDrift ${12 + Math.random() * 10}s linear ${Math.random() * 10}s infinite`;
+        holder.appendChild(el);
+      }
+    }
+
+    
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    
+    const LULLABY_NOTES = [
+      349.23, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0,
+      349.23, 440.0, 523.25, 698.46, 659.25, 523.25, 440.0, 349.23
+    ];
+    let noteIndex = 0;
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.7);
+    }
+
+    function toggleMusic() {
+      const btnLabel = document.getElementById("music-label");
+      const btnIcon = document.getElementById("music-icon");
+
+      if (!musicPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        musicPlaying = true;
+        btnLabel.textContent = "soft melody: on";
+        btnIcon.textContent = "🎶";
+
+        playMusicBoxNote(LULLABY_NOTES[noteIndex % LULLABY_NOTES.length]);
+        noteIndex++;
+        melodyTimer = setInterval(() => {
+          playMusicBoxNote(LULLABY_NOTES[noteIndex % LULLABY_NOTES.length]);
+          noteIndex++;
+        }, 950);
+      } else {
+        musicPlaying = false;
+        clearInterval(melodyTimer);
+        btnLabel.textContent = "soft melody: off";
+        btnIcon.textContent = "🎵";
+      }
+    }
+
+    document.getElementById("music-toggle").addEventListener("click", toggleMusic);
+
+    
+    window.addEventListener("DOMContentLoaded", () => {
+      initAmbientParticles();
+      render();
+    });
+  </script>
+</body>
+</html>
